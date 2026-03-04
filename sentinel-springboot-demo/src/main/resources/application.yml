@@ -1,0 +1,58 @@
+# 应用配置
+spring:
+  application:
+    name: sentinel-springboot-demo
+  cloud:
+    sentinel:
+      transport:
+        dashboard: 192.168.0.2:8280  # Sentinel 控制台地址
+        port: 8719                 # 客户端与控制台通信的端口
+      datasource:
+        # 流控规则
+        flow:
+          nacos:
+            server-addr: 192.168.0.2:8848
+            data-id: ${spring.application.name}-flow-rules
+            group-id: SENTINEL_GROUP
+            data-type: json
+            rule-type: flow        # 规则类型：flow, degrade, param-flow, system, authority
+        # 降级规则
+        degrade:
+          nacos:
+            server-addr: 192.168.0.2:8848
+            data-id: ${spring.application.name}-degrade-rules
+            group-id: SENTINEL_GROUP
+            data-type: json
+            rule-type: degrade
+        # 热点规则
+        param-flow:
+          nacos:
+            server-addr: 192.168.0.2:8848
+            data-id: ${spring.application.name}-param-flow-rules
+            group-id: SENTINEL_GROUP
+            data-type: json
+            rule-type: param-flow
+        # 系统规则
+        system:
+          nacos:
+            server-addr: 192.168.0.2:8848
+            data-id: ${spring.application.name}-system-rules
+            group-id: SENTINEL_GROUP
+            data-type: json
+            rule-type: system
+        # 授权规则
+        authority:
+          nacos:
+            server-addr: 192.168.0.2:8848
+            data-id: ${spring.application.name}-authority-rules
+            group-id: SENTINEL_GROUP
+            data-type: json
+            rule-type: authority
+    # Nacos配置
+    nacos:
+      discovery:
+        server-addr: 192.168.0.2:8848
+
+# 服务器配置
+server:
+  port: 8080
