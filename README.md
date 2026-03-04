@@ -139,6 +139,38 @@ Sentinel also provides a simple dashboard application, on which you can monitor 
 
 ![dashboard](https://user-images.githubusercontent.com/9434884/55449295-84866d80-55fd-11e9-94e5-d3441f4a2b63.png)
 
+#### Start Dashboard with Nacos Configuration
+
+You can start the Sentinel Dashboard with Nacos configuration by running the following command:
+
+```bash
+java -jar \
+ -Dserver.port=8280 \
+ -Dcsp.sentinel.dashboard.server=localhost:8280 \
+ -Dproject.name=sentinel-dashboard-1.8.9 \
+ -Dsentinel.dashboard.auth.username=sentinel \
+ -Dsentinel.dashboard.auth.password=sentinel \
+ -Dnacos.serverAddr=192.168.0.2:8848 \
+ -Dnacos.namespace=public \
+ -Dnacos.groupId=SENTINEL_GROUP \
+ -Dnacos.username=nacos \
+ -Dnacos.password=nacos \
+ sentinel-dashboard.jar
+```
+
+#### Configuration Explanation
+
+- `server.port`: The port of the dashboard server
+- `csp.sentinel.dashboard.server`: The address of the dashboard server
+- `project.name`: The name of the dashboard project
+- `sentinel.dashboard.auth.username`: The username for dashboard login
+- `sentinel.dashboard.auth.password`: The password for dashboard login
+- `nacos.serverAddr`: The address of the Nacos server
+- `nacos.namespace`: The namespace of Nacos
+- `nacos.groupId`: The group ID of Nacos
+- `nacos.username`: The username for Nacos login
+- `nacos.password`: The password for Nacos login
+
 For details please refer to [Dashboard](https://github.com/alibaba/Sentinel/wiki/Dashboard).
 
 ## Trouble Shooting and Logs

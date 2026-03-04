@@ -138,6 +138,38 @@ Sentinel 还提供了一个简单的控制台应用程序，您可以在其上�
 
 ![dashboard](https://user-images.githubusercontent.com/9434884/55449295-84866d80-55fd-11e9-94e5-d3441f4a2b63.png)
 
+#### 使用 Nacos 配置启动控制台
+
+您可以通过运行以下命令启动带有 Nacos 配置的 Sentinel 控制台：
+
+```bash
+java -jar \
+ -Dserver.port=8280 \
+ -Dcsp.sentinel.dashboard.server=localhost:8280 \
+ -Dproject.name=sentinel-dashboard-1.8.9 \
+ -Dsentinel.dashboard.auth.username=sentinel \
+ -Dsentinel.dashboard.auth.password=sentinel \
+ -Dnacos.serverAddr=192.168.0.2:8848 \
+ -Dnacos.namespace=public \
+ -Dnacos.groupId=SENTINEL_GROUP \
+ -Dnacos.username=nacos \
+ -Dnacos.password=nacos \
+ sentinel-dashboard.jar
+```
+
+#### 配置说明
+
+- `server.port`：控制台服务器的端口
+- `csp.sentinel.dashboard.server`：控制台服务器的地址
+- `project.name`：控制台项目的名称
+- `sentinel.dashboard.auth.username`：控制台登录的用户名
+- `sentinel.dashboard.auth.password`：控制台登录的密码
+- `nacos.serverAddr`：Nacos 服务器的地址
+- `nacos.namespace`：Nacos 的命名空间
+- `nacos.groupId`：Nacos 的分组 ID
+- `nacos.username`：Nacos 登录的用户名
+- `nacos.password`：Nacos 登录的密码
+
 详情请参考 [控制台](https://github.com/alibaba/Sentinel/wiki/Dashboard)。
 
 ## 故障排除和日志
