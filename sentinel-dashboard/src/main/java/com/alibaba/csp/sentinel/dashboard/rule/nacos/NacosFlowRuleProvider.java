@@ -45,6 +45,12 @@ public class NacosFlowRuleProvider implements DynamicRuleProvider<List<FlowRuleE
 
     @Value("${nacos.group-id:SENTINEL_GROUP}")
     private String groupId;
+    
+    @Value("${nacos.username:nacos}")
+    private String username;
+    
+    @Value("${nacos.password:nacos}")
+    private String password;
 
     @Override
     public List<FlowRuleEntity> getRules(String appName) throws Exception {
@@ -57,6 +63,8 @@ public class NacosFlowRuleProvider implements DynamicRuleProvider<List<FlowRuleE
         if (StringUtil.isNotBlank(namespace)) {
             properties.setProperty(PropertyKeyConst.NAMESPACE, namespace);
         }
+        properties.setProperty(PropertyKeyConst.USERNAME, username);
+        properties.setProperty(PropertyKeyConst.PASSWORD, password);
         
         NacosDataSource<List<FlowRuleEntity>> dataSource = new NacosDataSource<>(
             properties,

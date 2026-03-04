@@ -45,6 +45,12 @@ public class NacosDegradeRuleProvider implements DynamicRuleProvider<List<Degrad
 
     @Value("${nacos.group-id:SENTINEL_GROUP}")
     private String groupId;
+    
+    @Value("${nacos.username:nacos}")
+    private String username;
+    
+    @Value("${nacos.password:nacos}")
+    private String password;
 
     @Override
     public List<DegradeRuleEntity> getRules(String appName) throws Exception {
@@ -57,6 +63,8 @@ public class NacosDegradeRuleProvider implements DynamicRuleProvider<List<Degrad
         if (StringUtil.isNotBlank(namespace)) {
             properties.setProperty(PropertyKeyConst.NAMESPACE, namespace);
         }
+        properties.setProperty(PropertyKeyConst.USERNAME, username);
+        properties.setProperty(PropertyKeyConst.PASSWORD, password);
         
         NacosDataSource<List<DegradeRuleEntity>> dataSource = new NacosDataSource<>(
             properties,

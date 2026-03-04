@@ -46,6 +46,12 @@ public class NacosFlowRulePublisher implements DynamicRulePublisher<List<FlowRul
 
     @Value("${nacos.group-id:SENTINEL_GROUP}")
     private String groupId;
+    
+    @Value("${nacos.username:nacos}")
+    private String username;
+    
+    @Value("${nacos.password:nacos}")
+    private String password;
 
     @Override
     public void publish(String app, List<FlowRuleEntity> rules) throws Exception {
@@ -58,6 +64,8 @@ public class NacosFlowRulePublisher implements DynamicRulePublisher<List<FlowRul
         if (StringUtil.isNotBlank(namespace)) {
             properties.setProperty(PropertyKeyConst.NAMESPACE, namespace);
         }
+        properties.setProperty(PropertyKeyConst.USERNAME, username);
+        properties.setProperty(PropertyKeyConst.PASSWORD, password);
         
         ConfigService configService = NacosFactory.createConfigService(properties);
         String dataId = app + "-flow-rules";

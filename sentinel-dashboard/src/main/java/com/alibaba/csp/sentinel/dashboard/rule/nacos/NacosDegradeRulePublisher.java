@@ -46,6 +46,12 @@ public class NacosDegradeRulePublisher implements DynamicRulePublisher<List<Degr
 
     @Value("${nacos.group-id:SENTINEL_GROUP}")
     private String groupId;
+    
+    @Value("${nacos.username:nacos}")
+    private String username;
+    
+    @Value("${nacos.password:nacos}")
+    private String password;
 
     @Override
     public void publish(String app, List<DegradeRuleEntity> rules) throws Exception {
@@ -58,6 +64,8 @@ public class NacosDegradeRulePublisher implements DynamicRulePublisher<List<Degr
         if (StringUtil.isNotBlank(namespace)) {
             properties.setProperty(PropertyKeyConst.NAMESPACE, namespace);
         }
+        properties.setProperty(PropertyKeyConst.USERNAME, username);
+        properties.setProperty(PropertyKeyConst.PASSWORD, password);
         
         ConfigService configService = NacosFactory.createConfigService(properties);
         String dataId = app + "-degrade-rules";
