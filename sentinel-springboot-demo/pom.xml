@@ -51,14 +51,14 @@
         <dependency>
             <groupId>com.alibaba.csp</groupId>
             <artifactId>sentinel-datasource-nacos</artifactId>
-            <version>1.8.9</version>
+            <!--<version>1.8.9</version>-->
         </dependency>
         
         <!-- Sentinel 与 Dashboard 通信依赖 -->
         <dependency>
             <groupId>com.alibaba.csp</groupId>
             <artifactId>sentinel-transport-simple-http</artifactId>
-            <version>1.8.9</version>
+            <!--<version>1.8.9</version>-->
         </dependency>
         
         <!-- Spring Boot Test -->

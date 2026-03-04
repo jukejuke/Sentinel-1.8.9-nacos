@@ -7,6 +7,7 @@ spring:
       transport:
         dashboard: 192.168.0.2:8280  # Sentinel 控制台地址
         port: 8719                 # 客户端与控制台通信的端口
+      eager: true # 服务启动即连接控制台  
       datasource:
         # 流控规则
         flow:
