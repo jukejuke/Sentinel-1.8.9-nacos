@@ -18,7 +18,7 @@ public class DemoController {
      * @return 响应信息
      */
     @GetMapping("/demo")
-    @SentinelResource(value = "demo123", blockHandler = "blockHandler")
+    @SentinelResource(value = "demo", blockHandler = "blockHandler")
     public String demo(@RequestParam(value = "name", defaultValue = "World") String name) {
         return "Hello, " + name + "! This is a Sentinel Spring Boot demo.";
     }
