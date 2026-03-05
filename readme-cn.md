@@ -233,6 +233,25 @@ Sentinel 将生成用于故障排除和实时监控的日志。
 
 并感谢所有 [Sentinel 贡献者](https://github.com/alibaba/Sentinel/graphs/contributors)！
 
+## Spring Boot 示例
+
+本项目还提供了一个 Spring Boot 集成示例 `sentinel-springboot-demo`，演示如何在 Spring Boot 应用中集成 Sentinel 和 Nacos：
+
+- **功能特性**：
+  - Spring Boot 2.5.12 应用
+  - 集成 Sentinel 1.8.9 进行流量控制
+  - 集成 Nacos 2.5.2 作为动态数据源
+  - 提供 REST 接口演示流控功能
+
+- **快速开始**：
+  1. 启动 Nacos 服务（参考前面的部署文档）
+  2. 在 Nacos 控制台创建配置（Data ID: `sentinel-springboot-demo-flow-rules`, Group: `SENTINEL_GROUP`）
+  3. 构建和运行项目：`mvn clean package && java -jar target/sentinel-springboot-demo-1.0-SNAPSHOT.jar`
+  4. 访问 `http://localhost:8080/demo?name=Sentinel` 测试接口
+  5. 快速多次访问接口测试流控功能
+
+详细说明请参考 [sentinel-springboot-demo/README.md](./sentinel-springboot-demo/README.md)。
+
 ## 谁在使用
 
 这些只是使用 Sentinel 的部分公司，仅供参考。

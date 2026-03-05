@@ -235,6 +235,25 @@ Thanks [Guava](https://github.com/google/guava), which provides some inspiration
 
 And thanks for all [contributors](https://github.com/alibaba/Sentinel/graphs/contributors) of Sentinel!
 
+## Spring Boot Sample
+
+This project also provides a Spring Boot integration sample `sentinel-springboot-demo`, demonstrating how to integrate Sentinel and Nacos in a Spring Boot application:
+
+- **Features**:
+  - Spring Boot 2.5.12 application
+  - Integrates Sentinel 1.8.9 for flow control
+  - Integrates Nacos 2.5.2 as dynamic data source
+  - Provides REST API to demonstrate flow control functionality
+
+- **Quick Start**:
+  1. Start Nacos service (refer to the deployment documentation above)
+  2. Create configuration in Nacos console (Data ID: `sentinel-springboot-demo-flow-rules`, Group: `SENTINEL_GROUP`)
+  3. Build and run the project: `mvn clean package && java -jar target/sentinel-springboot-demo-1.0-SNAPSHOT.jar`
+  4. Access `http://localhost:8080/demo?name=Sentinel` to test the API
+  5. Access the API multiple times quickly to test flow control functionality
+
+For detailed instructions, please refer to [sentinel-springboot-demo/README.md](./sentinel-springboot-demo/README.md).
+
 ## Who is using
 
 These are only part of the companies using Sentinel, for reference only.
