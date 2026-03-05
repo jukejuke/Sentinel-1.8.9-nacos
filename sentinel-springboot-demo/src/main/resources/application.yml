@@ -15,6 +15,9 @@ spring:
             server-addr: 192.168.0.2:8848
             data-id: ${spring.application.name}-flow-rules
             group-id: SENTINEL_GROUP
+            namespace: public
+            username: nacos
+            password: nacos
             data-type: json
             rule-type: flow        # 规则类型：flow, degrade, param-flow, system, authority
         # 降级规则
@@ -23,6 +26,9 @@ spring:
             server-addr: 192.168.0.2:8848
             data-id: ${spring.application.name}-degrade-rules
             group-id: SENTINEL_GROUP
+            namespace: public
+            username: nacos
+            password: nacos
             data-type: json
             rule-type: degrade
         # 热点规则
@@ -31,6 +37,9 @@ spring:
             server-addr: 192.168.0.2:8848
             data-id: ${spring.application.name}-param-flow-rules
             group-id: SENTINEL_GROUP
+            namespace: public
+            username: nacos
+            password: nacos
             data-type: json
             rule-type: param-flow
         # 系统规则
@@ -39,6 +48,9 @@ spring:
             server-addr: 192.168.0.2:8848
             data-id: ${spring.application.name}-system-rules
             group-id: SENTINEL_GROUP
+            namespace: public
+            username: nacos
+            password: nacos
             data-type: json
             rule-type: system
         # 授权规则
@@ -47,12 +59,18 @@ spring:
             server-addr: 192.168.0.2:8848
             data-id: ${spring.application.name}-authority-rules
             group-id: SENTINEL_GROUP
+            namespace: public
+            username: nacos
+            password: nacos
             data-type: json
             rule-type: authority
     # Nacos配置
     nacos:
       discovery:
         server-addr: 192.168.0.2:8848
+        namespace: public
+        username: nacos
+        password: nacos
 
 # 服务器配置
 server:
