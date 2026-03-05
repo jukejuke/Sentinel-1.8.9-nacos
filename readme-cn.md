@@ -130,6 +130,39 @@ Sentinel 的工作原理可以在 [如何工作](https://sentinelguard.io/en-us/
 
 示例可以在 [sentinel-demo](https://github.com/alibaba/Sentinel/tree/master/sentinel-demo) 模块中找到。
 
+### 4. 部署 Nacos
+
+在启动 Sentinel 控制台之前，您需要部署 Nacos 服务器。以下是使用 Docker 部署 Nacos 的命令：
+
+```bash
+docker run -d \
+   --name nacos-server-v2.5.2 \
+   -p 8848:8848 \
+   -e MODE=standalone \
+   -e JVM_XMS=512m \
+   -e JVM_XMX=512m \
+   -e NACOS_AUTH_ENABLE=true \
+   -e NACOS_AUTH_TOKEN=SecretKey012345678901234567890123456789012345678901234567890123456789 \
+   -e NACOS_AUTH_IDENTITY_KEY=serverIdentity \
+   -e NACOS_AUTH_IDENTITY_VALUE=security \
+   nacos/nacos-server:v2.5.2
+```
+
+#### 参数说明
+
+| 参数 | 说明 |
+| --- | --- |
+| `--name nacos-server-v2.5.2` | 容器名称，指定为 nacos-server-v2.5.2 |
+| `-p 8848:8848` | 端口映射，将容器的 8848 端口映射到主机的 8848 端口 |
+| `-e MODE=standalone` | 运行模式，设置为 standalone（单机模式） |
+| `-e JVM_XMS=512m` | JVM 初始内存，设置为 512MB |
+| `-e JVM_XMX=512m` | JVM 最大内存，设置为 512MB |
+| `-e NACOS_AUTH_ENABLE=true` | 启用 Nacos 认证 |
+| `-e NACOS_AUTH_TOKEN=SecretKey012345678901234567890123456789012345678901234567890123456789` | 认证令牌，用于 Nacos 服务间通信 |
+| `-e NACOS_AUTH_IDENTITY_KEY=serverIdentity` | 身份标识键，用于服务身份验证 |
+| `-e NACOS_AUTH_IDENTITY_VALUE=security` | 身份标识值，与身份标识键配合使用 |
+| `nacos/nacos-server:v2.5.2` | 使用的 Nacos 镜像版本 |
+
 ### 5. 启动控制台
 
 > 注意：构建或运行控制台需要 Java 8。

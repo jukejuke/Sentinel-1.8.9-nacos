@@ -6,14 +6,14 @@
 
 - Spring Boot 2.5.12 应用
 - 集成 Sentinel 1.8.9 进行流量控制
-- 集成 Nacos 1.4.2 作为动态数据源
+- 集成 Nacos 2.5.2 作为动态数据源
 - 提供 REST 接口演示流控功能
 
 ## 环境要求
 
 - JDK 11 或更高版本
 - Maven 3.6.3 或更高版本
-- Nacos 1.4.2 或更高版本
+- Nacos 2.5.2 或更高版本
 - Sentinel Dashboard 1.8.9 或更高版本
 
 ## 快速开始

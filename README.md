@@ -131,6 +131,39 @@ The working principles of Sentinel can be found in [How it works](https://sentin
 
 Samples can be found in the [sentinel-demo](https://github.com/alibaba/Sentinel/tree/master/sentinel-demo) module.
 
+### 4. Deploy Nacos
+
+Before starting the Sentinel Dashboard, you need to deploy the Nacos server. Here is the Docker command to deploy Nacos:
+
+```bash
+docker run -d \
+   --name nacos-server-v2.5.2 \
+   -p 8848:8848 \
+   -e MODE=standalone \
+   -e JVM_XMS=512m \
+   -e JVM_XMX=512m \
+   -e NACOS_AUTH_ENABLE=true \
+   -e NACOS_AUTH_TOKEN=SecretKey012345678901234567890123456789012345678901234567890123456789 \
+   -e NACOS_AUTH_IDENTITY_KEY=serverIdentity \
+   -e NACOS_AUTH_IDENTITY_VALUE=security \
+   nacos/nacos-server:v2.5.2
+```
+
+#### Parameter Explanation
+
+| Parameter | Description |
+| --- | --- |
+| `--name nacos-server-v2.5.2` | Container name, set to nacos-server-v2.5.2 |
+| `-p 8848:8848` | Port mapping, mapping container port 8848 to host port 8848 |
+| `-e MODE=standalone` | Running mode, set to standalone |
+| `-e JVM_XMS=512m` | JVM initial memory, set to 512MB |
+| `-e JVM_XMX=512m` | JVM maximum memory, set to 512MB |
+| `-e NACOS_AUTH_ENABLE=true` | Enable Nacos authentication |
+| `-e NACOS_AUTH_TOKEN=SecretKey012345678901234567890123456789012345678901234567890123456789` | Authentication token, used for inter-service communication |
+| `-e NACOS_AUTH_IDENTITY_KEY=serverIdentity` | Identity key, used for service authentication |
+| `-e NACOS_AUTH_IDENTITY_VALUE=security` | Identity value, used with identity key |
+| `nacos/nacos-server:v2.5.2` | Nacos image version to use |
+
 ### 5. Start Dashboard
 
 > Note: Java 8 is required for building or running the dashboard.
